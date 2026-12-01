@@ -3,6 +3,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 
 | Year          | Stars     | Language(s)                   |
 | ---           | ---       | ---                           |
+| [2026](#2026) | WIP       | Uiua                          |
 | [2025](#2025) | 24 :star: | Janet, Swift, Python          |
 | [2024](#2024) | 50 :star: | Rust, Uiua, others...         |
 | [2023](#2023) | 50 :star: | Uiua, Nim, GDScript, Python   |
@@ -14,6 +15,13 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 | [2017](#2017) | WIP       |                               |
 
 ---
+## 2026
+
+| Day | Problem                                               | Language                               | Solution                              |
+| --- | ---                                                   | ---                                    | ---                                   |
+| 1   | [Dusty Shed](https://adventofcode.com/2026/day/1)     | [Uiua (0.20.0)](https://www.uiua.org/)          | [main.ua](./2026/day01/main.ua)       |
+
+
 ## 2025
 
 | Day | Problem                                                                 | Language                                          | Solution                              |
