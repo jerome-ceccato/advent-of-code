@@ -17,9 +17,10 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 ---
 ## 2026
 
-| Day | Problem                                               | Language                               | Solution                              |
-| --- | ---                                                   | ---                                    | ---                                   |
-| 1   | [Dusty Shed](https://adventofcode.com/2026/day/1)     | [Uiua (0.20.0)](https://www.uiua.org/)          | [main.ua](./2026/day01/main.ua)       |
+| Day | Problem                                                     | Language                                  | Solution                          |
+| --- | ---                                                         | ---                                       | ---                               |
+| 1   | [Dusty Shed](https://adventofcode.com/2026/day/1)           | [Uiua (0.20.0)](https://www.uiua.org/)    | [main.ua](./2026/day01/main.ua)   |
+| 2   | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Uiua](https://www.uiua.org/)             | [main.ua](./2026/day02/main.ua)   |
 
 
 ## 2025
