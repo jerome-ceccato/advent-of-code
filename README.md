@@ -22,6 +22,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 | 1   | [Dusty Shed](https://adventofcode.com/2026/day/1)           | [Uiua (0.20.0)](https://www.uiua.org/)    | [main.ua](./2026/day01/main.ua)   |
 | 2   | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Uiua](https://www.uiua.org/)             | [main.ua](./2026/day02/main.ua)   |
 | 3   | [Foggy Forest](https://adventofcode.com/2026/day/3)         | [Odin](https://odin-lang.org/)            | [main.odin](./2026/day03/main.odin) |
+| 4   | [Perilous Pier](https://adventofcode.com/2026/day/4)        | [Odin](https://odin-lang.org/)            | [main.odin](./2026/day04/main.odin) |
 
 
 ## 2025
