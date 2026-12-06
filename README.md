@@ -24,6 +24,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 | 3   | [Foggy Forest](https://adventofcode.com/2026/day/3)         | [Odin](https://odin-lang.org/)            | [main.odin](./2026/day03/main.odin)   |
 | 4   | [Perilous Pier](https://adventofcode.com/2026/day/4)        | [Odin](https://odin-lang.org/)            | [main.odin](./2026/day04/main.odin)   |
 | 5   | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | [Crystal](https://crystal-lang.org/)      | [main.cr](./2026/day05/main.cr)       |
+| 6   | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | [Crystal](https://crystal-lang.org/)      | [main.cr](./2026/day06/main.cr)       |
 
 
 ## 2025
