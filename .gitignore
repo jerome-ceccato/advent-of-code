@@ -47,6 +47,7 @@ dist
 
 # Python / Hy
 __pycache__
+*.smt2
 
 # Swift
 .build

@@ -3,7 +3,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 
 | Year          | Stars     | Language(s)                   |
 | ---           | ---       | ---                           |
-| [2026](#2026) | WIP       | Uiua, Odin, Crystal           |
+| [2026](#2026) | WIP       | Uiua, Odin, Crystal, Dart, Python |
 | [2025](#2025) | 24 :star: | Janet, Swift, Python          |
 | [2024](#2024) | 50 :star: | Rust, Uiua, others...         |
 | [2023](#2023) | 50 :star: | Uiua, Nim, GDScript, Python   |
@@ -25,6 +25,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 | 4   | [Perilous Pier](https://adventofcode.com/2026/day/4)        | [Odin](https://odin-lang.org/)            | [main.odin](./2026/day04/main.odin)   |
 | 5   | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | [Crystal](https://crystal-lang.org/)      | [main.cr](./2026/day05/main.cr)       |
 | 6   | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | [Crystal](https://crystal-lang.org/)      | [main.cr](./2026/day06/main.cr)       |
+| 7   | [Lava Flows](https://adventofcode.com/2026/day/7)           | [Dart](https://dart.dev/), [Python](https://www.python.org/) | [main.dart](./2026/day07/main.dart), [solver.py](./2026/day07/solver.py) |
 
 
 ## 2025
