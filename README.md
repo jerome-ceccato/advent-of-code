@@ -30,6 +30,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 | 9   |                                                             |                                           |                                       |
 | 10  | [Icy Expanse](https://adventofcode.com/2026/day/10)         | [Swift](https://www.swift.org/)           | [main.swift](./2026/day10/main.swift) |
 | 11  | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | [Swift](https://www.swift.org/)           | [main.swift](./2026/day11/main.swift) |
+| 12  | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | [Swift](https://www.swift.org/)         | [main.swift](./2026/day12/main.swift) |
 
 
 ## 2025
