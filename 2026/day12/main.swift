@@ -39,6 +39,14 @@ enum Side: Int {
     }
 }
 
+struct RecursivePoint: Equatable, Hashable {
+    let points: [Point]
+
+    init(mundane: Point) {
+        points = [mundane]
+    }
+}
+
 struct Point: Equatable, Hashable {
     let x: Int
     let y: Int
@@ -59,8 +67,9 @@ struct Point: Equatable, Hashable {
 typealias RoomId = UInt8
 
 struct Path {
-    let entrance: Point
-    let exit: Point
+    let entrance: RecursivePoint
+    let entranceSide: Side
+    let exit: RecursivePoint
     let exitSide: Side
     let distance: Int
 }
@@ -85,13 +94,12 @@ struct Room {
         }
     }
 
-    func solveMundane() -> [Side: [Path]] {
-        Side.all.reduce(into: [:]) { acc, side in
-            let paths = bfs(origin: mundaneEntrance(side: side), walls: mundane, size: size)
-            if !paths.isEmpty {
-                acc[side] = paths
+    func solveMundane() -> [Path] {
+        Side.all
+            .map { side in
+                bfs(origin: mundaneEntrance(side: side), side: side, walls: mundane, size: size)
             }
-        }
+            .flatMap { $0 }
     }
 }
 
@@ -126,7 +134,7 @@ extension Array {
     }
 }
 
-func bfs(origin: Point, walls: [[Bool]], size: Point) -> [Path] {
+func bfs(origin: Point, side: Side, walls: [[Bool]], size: Point) -> [Path] {
     var visited = Set<Point>()
     var queue = [origin]
     var nextQueue: [Point] = []
@@ -143,7 +151,13 @@ func bfs(origin: Point, walls: [[Bool]], size: Point) -> [Path] {
             if current != origin {
                 for exitSide in Side.exitSides(for: current, size: size) {
                     paths.append(
-                        Path(entrance: origin, exit: current, exitSide: exitSide, distance: depth)
+                        Path(
+                            entrance: RecursivePoint(mundane: origin),
+                            entranceSide: side,
+                            exit: RecursivePoint(mundane: current),
+                            exitSide: exitSide,
+                            distance: depth
+                        )
                     )
                 }
             }
@@ -197,95 +211,116 @@ struct RecRoomId: Hashable {
     let depth: Int
 }
 
-struct DoubleDepthPoint: Hashable {
-    let currentDepth: Point
-    let subDepth: Point
-}
+// struct Entrance: Hashable {
+//     let point: Point
+//     let side: Side
+// }
 
-struct DoubleDepthPointDistance: Comparable {
+struct PathfindingItem: Comparable {
+    let originalEntrance: Point
     let currentDepth: Point
-    let subDepth: Point
+    let entranceSide: Side
     let distance: Int
+    let subDepthEntrance: Point?
 
-    static func < (lhs: DoubleDepthPointDistance, rhs: DoubleDepthPointDistance) -> Bool {
+    static func < (lhs: PathfindingItem, rhs: PathfindingItem) -> Bool {
         lhs.distance < rhs.distance
     }
 }
 
-// Instead of computing all by default, it should take a entrancePoint and only compute those paths
 func solve(
+    side: Side,
     target: RecRoomId,
     rooms: [RoomId: Room],
     cache: inout [RecRoomId: [Side: [Path]]]
-) -> [Side: [Path]] {
-    if let cached = cache[target] {
+) -> [Path] {
+    if let cached = cache[target, default: [:]][side] {
         return cached
     }
 
+    // Depth 0
     let room = rooms[target.room]!
     if target.depth == 0 {
         let res = room.solveMundane()
-        cache[target] = res
-        return res
+        for p in res {
+            cache[target, default: [:]][p.entranceSide, default: []].append(p)
+        }
+        return cache[target, default: [:]][side, default: []]
     }
 
-    var result: [Side: [Path]] = [:]
-    for side in Side.all {
-        var paths: [Path] = []
-        for edge in side.allEdges(size: room.size) {
+    // Try any entrance from the target side
+    var allPaths: [Path] = []
+    for edge in side.allEdges(size: room.size) {
+        var queue = Heap<PathfindingItem>()
+        queue.insert(
+            PathfindingItem(
+                currentDepth: edge, entranceSide: side, distance: 0, subDepthEntrance: nil
+            )
+        )
+        while let current = queue.popMin() {
+            let subroomId = room.recursive[current.currentDepth.y][current.currentDepth.x]
+            let subroom = rooms[subroomId]!
 
-            var knownExits = Set<DoubleDepthPoint>()
-            let targetRoomId = room.recursive[edge.y][edge.x]
-            let recPath = solve(
-                target: RecRoomId(room: targetRoomId, depth: target.depth - 1),
+            var paths = solve(
+                side: current.entranceSide,
+                target: RecRoomId(room: subroomId, depth: target.depth - 1),
                 rooms: rooms,
                 cache: &cache
             )
 
-            var queue = Heap<DoubleDepthPointDistance>()
-            let cellPaths = recPath[side, default: []]
-
-            for path in cellPaths {
-                queue.insert(
-                    DoubleDepthPointDistance(
-                        currentDepth: edge, subDepth: path.entrance, distance: 0
-                    )
-                )
+            // Drop any that didn't connect
+            if let subEntrance = current.subDepthEntrance {
+                paths = paths.filter { path in path.entrance == current.subDepthEntrance }
             }
 
-            while let current = queue.popMin() {
-                let targetRoomId = room.recursive[current.currentDepth.y][current.currentDepth.x]
-                let recPath = solve(
-                    target: RecRoomId(room: targetRoomId, depth: target.depth - 1),
-                    rooms: rooms,
-                    cache: &cache
-                )
-
-                let cellPaths = recPath[side, default: []]
-            }
-
-            let (inside, exits) = cellPaths.splitFilter { path in
-                !path.exitSide.pointIsEdge(point: edge, size: room.size)
-            }
-
-            // register any unknown exit path
-            for exitPath in exits {
-                let pointId = DoubleDepthPoint(currentDepth: edge, subDepth: exitPath.exit)
-                if !knownExits.contains(pointId) {
-                    knownExits.insert(pointId)
-                    paths.append(
+            for path in paths {
+                // path is exiting the current map
+                if path.exitSide.pointIsEdge(point: current.currentDepth, size: room.size) {
+                    allPaths.append(
                         Path(
-                            entrance: edge, exit: edge, exitSide: exitPath.exitSide,
-                            distance: exitPath.distance
-                        )
-                    )
+                            entrance: Point, entranceSide: Side, exit: Point, exitSide: Side,
+                            distance: Int))
                 }
             }
         }
     }
 
-    cache[target] = result
-    return result
+    // Find all entry points for the given rec room
+    let targetRoomId = room.recursive[entrance.point.y][entrance.point.x]
+    let targetRoom = rooms[targetRoomId]!
+
+    for edge in entrance.side.allEdges(size: targetRoom.size) {
+        let path = solve(
+            entrance: Entrance(point: edge, side: entrance.side),
+            target: RecRoomId(room: targetRoomId, depth: target.depth - 1),
+            rooms: rooms, cache: &cache
+        )
+
+        let entrances = Set(path.map(\.entrance))
+        for subEntrance in entrances {
+            var queue = Heap<DoubleDepthPointDistance>()
+            queue.insert(
+                DoubleDepthPointDistance(
+                    currentDepth: edge, side: entrance.side, subDepth: subEntrance, distance: 0
+                )
+            )
+
+            // Build all paths for this sub-entrance
+            while let current = queue.popMin() {
+                let targetRoomId = room.recursive[current.currentDepth.y][current.currentDepth.x]
+                let targetRoom = rooms[targetRoomId]!
+                let path = solve(
+                    entrance: Entrance(point: current.subDepth, side: current.side),
+                    target: RecRoomId(room: targetRoomId, depth: target.depth - 1),
+                    rooms: rooms, cache: &cache
+                )
+
+            }
+        }
+    }
+
+    cache[target, default: [:]][side] = allPaths
+    return allPaths
 }
 
 let rooms = parseInput()
