@@ -311,3 +311,4 @@ I started this year in 2025.
 | 11  | [Hex Ed](https://adventofcode.com/2017/day/11)                                  | [Swift](https://www.swift.org/)       | [main.swift](./2017/day11/main.swift) |
 | 12  | [Digital Plumber](https://adventofcode.com/2017/day/12)                         | [Swift](https://www.swift.org/)       | [main.swift](./2017/day12/main.swift) |
 | 13  | [Packet Scanners](https://adventofcode.com/2017/day/13)                         | [Swift](https://www.swift.org/)       | [main.swift](./2017/day13/main.swift) |
+| 14  | [Disk Defragmentation](https://adventofcode.com/2017/day/14)                    | [OCaml](https://ocaml.org/)           | [main.ml](./2017/day14/main.ml)       |
