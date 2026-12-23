@@ -317,3 +317,4 @@ I started this year in 2025.
 | 17  | [Spinlock](https://adventofcode.com/2017/day/17)                                | [Swift](https://www.swift.org/)       | [main.swift](./2017/day17/main.swift) |
 | 18  | [Duet](https://adventofcode.com/2017/day/18)                                    | [Swift](https://www.swift.org/)       | [main.swift](./2017/day18/main.swift) |
 | 19  | [A Series of Tubes](https://adventofcode.com/2017/day/19)                       | [Swift](https://www.swift.org/)       | [main.swift](./2017/day19/main.swift) |
+| 20  | [Particle Swarm](https://adventofcode.com/2017/day/20)                          | [Swift](https://www.swift.org/)       | [main.swift](./2017/day20/main.swift) |
