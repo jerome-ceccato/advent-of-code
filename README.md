@@ -320,3 +320,4 @@ I started this year in 2025.
 | 20  | [Particle Swarm](https://adventofcode.com/2017/day/20)                          | [Swift](https://www.swift.org/)       | [main.swift](./2017/day20/main.swift) |
 | 21  | [Fractal Art](https://adventofcode.com/2017/day/21)                             | [Swift](https://www.swift.org/)       | [main.swift](./2017/day21/main.swift) |
 | 22  | [Sporifica Virus](https://adventofcode.com/2017/day/22)                         | [Swift](https://www.swift.org/)       | [main.swift](./2017/day22/main.swift) |
+| 23  | [Coprocessor Conflagration](https://adventofcode.com/2017/day/23)               | [Swift](https://www.swift.org/)       | [main.swift](./2017/day23/main.swift) |
