@@ -319,3 +319,4 @@ I started this year in 2025.
 | 19  | [A Series of Tubes](https://adventofcode.com/2017/day/19)                       | [Swift](https://www.swift.org/)       | [main.swift](./2017/day19/main.swift) |
 | 20  | [Particle Swarm](https://adventofcode.com/2017/day/20)                          | [Swift](https://www.swift.org/)       | [main.swift](./2017/day20/main.swift) |
 | 21  | [Fractal Art](https://adventofcode.com/2017/day/21)                             | [Swift](https://www.swift.org/)       | [main.swift](./2017/day21/main.swift) |
+| 22  | [Sporifica Virus](https://adventofcode.com/2017/day/22)                         | [Swift](https://www.swift.org/)       | [main.swift](./2017/day22/main.swift) |
