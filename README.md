@@ -12,7 +12,7 @@ My solutions throughtout the years doing [AoC](https://adventofcode.com/).
 | [2020](#2020) | 50 :star: | Racket                        |
 | [2019](#2019) | 50 :star: | C                             |
 | [2018](#2018) | 50 :star: | Swift, Rust, others...        |
-| [2017](#2017) | WIP       |                               |
+| [2017](#2017) | 50 :star: | OCaml, Swift                  |
 
 ---
 ## 2026
@@ -294,7 +294,7 @@ I restarted during 2023 and finished in 2025.
 
 ## 2017
 
-I started this year in 2025.
+I started this year in 2025, and finished it in 2026.
 
 | Day | Problem                                                                         | Language                              | Solution                              |
 | --- | ---                                                                             | ---                                   | ---                                   |
@@ -322,3 +322,4 @@ I started this year in 2025.
 | 22  | [Sporifica Virus](https://adventofcode.com/2017/day/22)                         | [Swift](https://www.swift.org/)       | [main.swift](./2017/day22/main.swift) |
 | 23  | [Coprocessor Conflagration](https://adventofcode.com/2017/day/23)               | [Swift](https://www.swift.org/)       | [main.swift](./2017/day23/main.swift) |
 | 24  | [Electromagnetic Moat](https://adventofcode.com/2017/day/24)                    | [Swift](https://www.swift.org/)       | [main.swift](./2017/day24/main.swift) |
+| 25  | [The Halting Problem](https://adventofcode.com/2017/day/25)                     | [Swift](https://www.swift.org/)       | [main.swift](./2017/day25/main.swift) |
