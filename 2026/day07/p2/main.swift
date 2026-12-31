@@ -1,8 +1,14 @@
 import Foundation
 
-struct Point: Equatable, Hashable {
-    let x: Int
-    let y: Int
+protocol MatrixValue {
+    static func * (lhs: Self, rhs: Double) -> Self
+    static func / (lhs: Self, rhs: Double) -> Self
+    static func -= (lhs: inout Self, rhs: Self)
+}
+
+struct Point: Equatable, Hashable, MatrixValue {
+    private(set) var x: Double
+    private(set) var y: Double
 
     static let zero = Point(x: 0, y: 0)
 
@@ -14,12 +20,22 @@ struct Point: Equatable, Hashable {
         Point(x: lhs.x - rhs.x, y: lhs.y - rhs.y)
     }
 
-    static func * (lhs: Point, rhs: Int) -> Point {
+    static func * (lhs: Point, rhs: Double) -> Point {
         Point(x: lhs.x * rhs, y: lhs.y * rhs)
     }
 
-    static func / (lhs: Point, rhs: Int) -> Point {
+    static func / (lhs: Point, rhs: Double) -> Point {
         Point(x: lhs.x / rhs, y: lhs.y / rhs)
+    }
+
+    static func -= (lhs: inout Point, rhs: Point) {
+        lhs.x -= rhs.x
+        lhs.y -= rhs.y
+    }
+}
+extension Double {
+    var isAlmostZero: Bool {
+        return abs(self) < 1e-10
     }
 }
 
@@ -34,12 +50,13 @@ enum Instruction: Equatable {
         let betweenRegex = /(?<lhs>\w+) is between (?<rhsa>\w+) and (?<rhsb>\w+)/
 
         if let output = try? fixedRegex.wholeMatch(in: raw)?.output {
-            self = .fixed(lhs: String(output.lhs), rhs: Point(x: Int(output.x)!, y: Int(output.y)!))
+            self = .fixed(
+                lhs: String(output.lhs), rhs: Point(x: Double(output.x)!, y: Double(output.y)!))
         } else if let output = try? offsetRegex.wholeMatch(in: raw)?.output {
             self = .offset(
                 lhs: String(output.lhs),
                 rhs: String(output.rhs),
-                c: Point(x: Int(output.x)!, y: Int(output.y)!)
+                c: Point(x: Double(output.x)!, y: Double(output.y)!)
             )
         } else if let output = try? betweenRegex.wholeMatch(in: raw)?.output {
             self = .between(
@@ -182,29 +199,13 @@ func rewriteAsEquations(instructions: [Instruction], solved: [String: Point]) ->
     }
 }
 
-func split(equations: [Equation<Point>]) -> (x: [Equation<Double>], y: [Equation<Double>]) {
-    var x = [Equation<Double>]()
-    var y = [Equation<Double>]()
-    for eq in equations {
-        x.append(Equation(variables: eq.variables, constant: Double(eq.constant.x)))
-        y.append(Equation(variables: eq.variables, constant: Double(eq.constant.y)))
-    }
-    return (x, y)
-}
-
-extension Double {
-    var isAlmostZero: Bool {
-        return abs(self) < 1e-10
-    }
-}
-
-struct AugmentedMatrix {
+struct AugmentedMatrix<Value: MatrixValue> {
     var lookup: [String: Int]
 
     var coeffs: [[Double]]
-    var values: [Double]
+    var values: [Value]
 
-    init(from equations: [Equation<Double>], variables: Set<String>) {
+    init(from equations: [Equation<Value>], variables: Set<String>) {
         lookup = variables.enumerated().reduce(into: [:]) { acc, elem in
             acc[elem.element] = elem.offset
         }
@@ -272,7 +273,7 @@ struct AugmentedMatrix {
             for j in (col + 1)..<coeffs[i].count {
                 coeffs[i][j] -= coeffs[row][j] * f
             }
-            values[i] -= values[row] * f
+            values[i] -= (values[row] * f)
         }
     }
 
@@ -289,7 +290,7 @@ struct AugmentedMatrix {
         }
     }
 
-    func find(name: String) -> Double? {
+    func find(name: String) -> Value? {
         let col = lookup[name]!
         for row in 0..<coeffs.count {
             if let pivot = coeffs[row].firstIndex(where: { !$0.isAlmostZero }), pivot == col {
@@ -313,11 +314,7 @@ let variables = Set(transformToRelations(instructions: unresolvable).keys).subtr
     resolved.keys)
 
 let eqs = rewriteAsEquations(instructions: unresolvable, solved: resolved)
-let (eq_x, eq_y) = split(equations: eqs)
-let results = [eq_x, eq_y].compactMap { eq in
-    var matrix = AugmentedMatrix(from: eq, variables: variables)
-    matrix.reduce()
-    matrix.backEliminate()
-    return matrix.find(name: "X").map(Int.init)
-}
-print("\(results[0]),\(results[1])")
+var matrix = AugmentedMatrix(from: eqs, variables: variables)
+matrix.reduce()
+matrix.backEliminate()
+print(matrix.find(name: "X")!)
